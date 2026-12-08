@@ -1,9 +1,12 @@
 ---
 layout: base.njk
 ---
-<article class="page">
-  <p class="crumbs"><a href="{{ '/arkhiv/' | url }}">Архів текстів</a></p>
-  <h1>{{ title }}</h1>
+<article>
+  <header class="page-head">
+    <p class="crumbs"><a href="{{ '/arkhiv/' | url }}">Архів текстів</a> / {{ author }}</p>
+    <h1>{{ title }}</h1>
+  </header>
+  <div class="page-body">
   <dl class="meta">
     <dt>Автор</dt><dd>{{ author }}</dd>
     {% if original %}<dt>Оригінал</dt><dd><i>{{ original }}</i>{% if originalYear %} ({{ originalYear }}){% endif %}</dd>{% endif %}
@@ -13,4 +16,5 @@ layout: base.njk
     {% if link %}<dt>Посилання</dt><dd><a href="{{ link }}">{{ link }}</a></dd>{% endif %}
   </dl>
   {{ content | safe }}
+  </div>
 </article>

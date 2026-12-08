@@ -1,5 +1,6 @@
 ---
 layout: page.njk
+wide: true
 title: Архів текстів українською
 lead: Каталог перекладів феноменологічних текстів українською мовою. Кожен запис містить автора, оригінал, перекладача, місце публікації та умови доступу.
 ---
@@ -11,6 +12,7 @@ lead: Каталог перекладів феноменологічних те�
   <input id="q" type="search" placeholder="Наприклад: Гуссерль">
 </div>
 
+<div class="table-scroll">
 <table class="catalog" id="catalog">
   <thead><tr><th>Автор</th><th>Назва</th><th>Переклад</th><th>Доступ</th></tr></thead>
   <tbody>
@@ -24,14 +26,18 @@ lead: Каталог перекладів феноменологічних те�
   {% endfor %}
   </tbody>
 </table>
+</div>
 
 <p><a href="{{ '/arkhiv/hlosarii/' | url }}">Глосарій феноменологічних термінів →</a></p>
 
 <script>
   const q = document.getElementById('q');
   const rows = [...document.querySelectorAll('#catalog tbody tr')];
-  q.addEventListener('input', () => {
+  const apply = () => {
     const v = q.value.toLowerCase();
     rows.forEach(r => r.hidden = !r.textContent.toLowerCase().includes(v));
-  });
+  };
+  q.addEventListener('input', apply);
+  const fromUrl = new URLSearchParams(location.search).get('q');
+  if (fromUrl) { q.value = fromUrl; apply(); }
 </script>

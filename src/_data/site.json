@@ -5,7 +5,7 @@
   "email": "info@example.org",
   "nav": [
     {
-      "title": "Про товариство",
+      "title": "Про нас",
       "url": "/pro-tovarystvo/"
     },
     {
@@ -17,7 +17,7 @@
       "url": "/podii/"
     },
     {
-      "title": "Архів текстів",
+      "title": "Архів",
       "url": "/arkhiv/"
     },
     {
