@@ -1,8 +1,13 @@
 ---
 layout: base.njk
 ---
-<article class="page">
-  <h1>{{ title }}</h1>
-  {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+<article>
+  <header class="page-head">
+    {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </header>
+  <div class="page-body{% if wide %} wide{% endif %}">
   {{ content | safe }}
+  </div>
 </article>
