@@ -1,0 +1,36 @@
+{
+  "title": "Українське феноменологічне товариство",
+  "short": "УФТ",
+  "tagline": "Феноменологія українською: дослідження, переклади, події",
+  "email": "info@example.org",
+  "nav": [
+    {
+      "title": "Про товариство",
+      "url": "/pro-tovarystvo/"
+    },
+    {
+      "title": "Конференція 2027",
+      "url": "/konferentsiia-2027/"
+    },
+    {
+      "title": "Події",
+      "url": "/podii/"
+    },
+    {
+      "title": "Архів текстів",
+      "url": "/arkhiv/"
+    },
+    {
+      "title": "Публікації",
+      "url": "/publikatsii/"
+    },
+    {
+      "title": "Членство",
+      "url": "/chlenstvo/"
+    },
+    {
+      "title": "Новини",
+      "url": "/novyny/"
+    }
+  ]
+}

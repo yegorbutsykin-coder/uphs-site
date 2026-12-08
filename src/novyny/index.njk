@@ -1,0 +1,9 @@
+---
+layout: page.njk
+title: Новини
+---
+<ul class="list">
+{% for post in collections.news %}
+  <li><time>{{ post.date | uaDate }}</time> <a href="{{ post.url | url }}">{{ post.data.title }}</a></li>
+{% endfor %}
+</ul>

@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<article class="page">
+  <p class="crumbs"><a href="{{ '/arkhiv/' | url }}">Архів текстів</a></p>
+  <h1>{{ title }}</h1>
+  <dl class="meta">
+    <dt>Автор</dt><dd>{{ author }}</dd>
+    {% if original %}<dt>Оригінал</dt><dd><i>{{ original }}</i>{% if originalYear %} ({{ originalYear }}){% endif %}</dd>{% endif %}
+    {% if translator %}<dt>Переклад</dt><dd>{{ translator }}</dd>{% endif %}
+    {% if published %}<dt>Публікація</dt><dd>{{ published }}</dd>{% endif %}
+    <dt>Доступ</dt><dd>{{ access }}</dd>
+    {% if link %}<dt>Посилання</dt><dd><a href="{{ link }}">{{ link }}</a></dd>{% endif %}
+  </dl>
+  {{ content | safe }}
+</article>

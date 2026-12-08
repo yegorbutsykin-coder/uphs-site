@@ -1,0 +1,37 @@
+---
+layout: page.njk
+title: Архів текстів українською
+lead: Каталог перекладів феноменологічних текстів українською мовою. Кожен запис містить автора, оригінал, перекладача, місце публікації та умови доступу.
+---
+<p><b>Умови доступу.</b> Повні тексти розміщуються лише з дозволу перекладачів і видавців. Для решти перекладів каталог подає опис, бібліографічні дані та посилання на видання.</p>
+<p class="ph">[заглушка] Записи нижче є прикладами для перевірки вигляду каталогу. Дані перекладів ще треба уточнити.</p>
+
+<div class="filter">
+  <label for="q">Пошук за автором, назвою чи перекладачем</label>
+  <input id="q" type="search" placeholder="Наприклад: Гуссерль">
+</div>
+
+<table class="catalog" id="catalog">
+  <thead><tr><th>Автор</th><th>Назва</th><th>Переклад</th><th>Доступ</th></tr></thead>
+  <tbody>
+  {% for t in collections.texts %}
+    <tr>
+      <td>{{ t.data.author }}</td>
+      <td><a href="{{ t.url | url }}">{{ t.data.title }}</a></td>
+      <td>{{ t.data.translator }}</td>
+      <td>{{ t.data.access }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p><a href="{{ '/arkhiv/hlosarii/' | url }}">Глосарій феноменологічних термінів →</a></p>
+
+<script>
+  const q = document.getElementById('q');
+  const rows = [...document.querySelectorAll('#catalog tbody tr')];
+  q.addEventListener('input', () => {
+    const v = q.value.toLowerCase();
+    rows.forEach(r => r.hidden = !r.textContent.toLowerCase().includes(v));
+  });
+</script>

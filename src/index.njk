@@ -1,0 +1,40 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <h1>{{ site.title }}</h1>
+  <p class="lead">{{ site.tagline }}</p>
+  <p class="ph">[заглушка] Одне-два речення про місію товариства: об'єднати дослідників феноменології в Україні, розвивати українську феноменологічну мову й переклади.</p>
+</section>
+
+<section class="feature">
+  <p class="kicker">Конференція · листопад 2027</p>
+  <h2><a href="{{ '/konferentsiia-2027/' | url }}">Психологія й феноменологія війни</a></h2>
+  <p>Міжнародна конференція. <span class="ph">[заглушка: університет, місто, точні дати]</span></p>
+  <a class="btn" href="{{ '/konferentsiia-2027/' | url }}">Деталі конференції</a>
+</section>
+
+<section class="cards">
+  <a class="card" href="{{ '/arkhiv/' | url }}">
+    <h3>Архів текстів українською</h3>
+    <p>Каталог перекладів класичних і сучасних феноменологічних текстів, глосарій термінів.</p>
+  </a>
+  <a class="card" href="{{ '/chlenstvo/' | url }}">
+    <h3>Стати членом</h3>
+    <p>Хто може приєднатися і як це зробити.</p>
+  </a>
+  <a class="card" href="{{ '/publikatsii/' | url }}">
+    <h3>Публікації</h3>
+    <p>Збірники, статті та видання членів товариства.</p>
+  </a>
+</section>
+
+<section>
+  <h2>Новини</h2>
+  <ul class="list">
+  {% for post in collections.news.slice(0, 3) %}
+    <li><time>{{ post.date | uaDate }}</time> <a href="{{ post.url | url }}">{{ post.data.title }}</a></li>
+  {% endfor %}
+  </ul>
+  <p><a href="{{ '/novyny/' | url }}">Усі новини →</a></p>
+</section>

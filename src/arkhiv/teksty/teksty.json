@@ -1,0 +1,1 @@
+{ "layout": "text.njk", "permalink": "/arkhiv/{{ page.fileSlug }}/" }
